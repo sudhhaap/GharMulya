@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GharMulya — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Poppins', sans-serif; background:#b2bec9; overflow-x:hidden;}
+    .container-main { display:flex; flex-direction:row; height:100vh; overflow:hidden;}
+    .left-section { flex:1; background:linear-gradient(to right,#c1ddf8 0%,#b2bec9 20%); padding:60px; display:flex; flex-direction:column; justify-content:center; position:relative;}
+    .logo {position:absolute; top:10px; left:10px; display:flex; align-items:center; gap:5px;}
+    .logo img {height:70px;width:70px;}
+    .logo-text {font-size:30px; font-weight:650; color:#0b2b3a; margin:0;}
+    h1 {font-size:48px; margin:0 0 10px;}
+    .subtitle {font-size:22px; color:#555; margin-bottom:10px;}
+    .description {font-size:16px; color:#48555f; max-width:500px; line-height:1.6; margin-bottom:30px;}
+    .cta-btn {background:#0626466b; color:white; border:none; padding:12px 28px; border-radius:8px; cursor:pointer; font-size:16px; font-weight:600; width:fit-content; text-decoration:none;}
+    .cta-btn:hover {background:#66b8d8f5;}
+    .right-section {flex:1.5; display:flex; justify-content:center; align-items:center; background:#b2bec9;}
+    .house-image {width:100%; max-width:700px; aspect-ratio:3/2; border-radius:12px; background-position:center right; background-repeat:no-repeat; background-size:cover;}
+    .scroll-content {padding:60px; background:#b2bec9; text-align:center;}
+    .features, .team {display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:20px;}
+    .feature, .member {background:rgba(242,246,250,0.7); border-radius:12px; padding:16px; width:280px;}
+    footer {margin-top:40px; padding:18px 0; text-align:center; font-size:12px; color:#6b7c8a;}
+    @media(max-width:900px){.container-main{flex-direction:column; height:auto;}}
+  </style>
+</head>
+<body>
+
+<div class="container-main">
+  <div class="left-section">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="GharMulya Logo">
+      <span class="logo-text">GharMulya</span>
+    </div>
+    <h1>Welcome to GharMulya</h1>
+    <div class="subtitle">Smart. Fast. Reliable.</div>
+    <p class="description">Enter your property details and discover its real market value in seconds.</p>
+    <a href="{{ url_for('predict_form') }}" class="cta-btn">START PREDICTION</a>
+  </div>
+  <div class="right-section">
+    <div class="house-image" style="background-image: url('{{ url_for('static', filename='home.png') }}')"></div>
+  </div>
+</div>
+
+<div class="scroll-content">
+  <h2>About the Project</h2>
+  <p>Predict house prices using AI trained on real estate data.</p>
+  <h2>Why Use GharMulya</h2>
+  <div class="features">
+    <div class="feature">🎯<br><strong>Accurate Predictions</strong></div>
+    <div class="feature">📊<br><strong>Data-Driven Insights</strong></div>
+    <div class="feature">🚀<br><strong>Easy to Use</strong></div>
+    <div class="feature">💎<br><strong>Free & Reliable</strong></div>
+  </div>
+  <h2>Meet the Team</h2>
+  <div class="team">
+    <div class="member"><h3>Sudha</h3><p>ML expert ensuring accurate predictions.</p></div>
+    <div class="member"><h3>Ganga</h3><p>Backend engineer powering the model.</p></div>
+    <div class="member"><h3>Sabina</h3><p>UI/UX designer for intuitive experience.</p></div>
+  </div>
+</div>
+
+<footer>© <span id="year"></span> GharMulya. All rights reserved.</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
